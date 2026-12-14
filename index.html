@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Regla de Tres, Porcentajes, Costo y Ganancia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .math-box {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-left: 4px solid #3b82f6;
+        }
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 4px;
+            font-weight: 600;
+        }
+        .fraction .top {
+            border-bottom: 2px solid currentColor;
+            padding: 0 4px;
+        }
+        .fraction .bottom {
+            padding: 0 4px;
+        }
+        .tab-active {
+            background-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #475569;
+        }
+        .tab-inactive:hover {
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Ocultar flechas en inputs numéricos para estética limpia */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Encabezado Principal -->
+    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-700/60 border border-blue-400/30 text-xs font-semibold tracking-wide uppercase mb-3">
+                        <i class="fa-solid fa-graduation-cap text-amber-300"></i> Aula Interactiva Paso a Paso
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+                        Matemáticas Prácticas y Comerciales
+                    </h1>
+                    <p class="mt-2 text-blue-100 text-sm sm:text-base max-w-2xl">
+                        Domina la <strong>Regla de Tres Simple y Compuesta</strong>, los <strong>Porcentajes</strong> y el cálculo exacto de <strong>Costos y Ganancias</strong> con simuladores paso a paso y ejercicios guiados.
+                    </p>
+                </div>
+                <div class="hidden lg:flex items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
+                    <div class="text-right">
+                        <p class="text-xs text-blue-200 uppercase font-semibold">Progreso de Práctica</p>
+                        <p id="global-score" class="text-2xl font-bold text-amber-300">0 / 4 Quizzes</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 flex items-center justify-center text-amber-300 text-xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación por Pestañas (Temas) -->
+    <nav class="sticky top-0 z-30 bg-slate-100/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3" role="tablist">
+                <button onclick="switchTopic('simple')" id="tab-simple" class="tab-active flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>1. Regla de 3 Simple</span>
+                </button>
+                <button onclick="switchTopic('compuesta')" id="tab-compuesta" class="tab-inactive flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer border border-slate-200">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>2. Regla de 3 Compuesta</span>
+                </button>
+                <button onclick="switchTopic('porcentaje')" id="tab-porcentaje" class="tab-inactive flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer border border-slate-200">
+                    <i class="fa-solid fa-percent"></i>
+                    <span>3. Porcentajes</span>
+                </button>
+                <button onclick="switchTopic('ganancia')" id="tab-ganancia" class="tab-inactive flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer border border-slate-200">
+                    <i class="fa-solid fa-coins"></i>
+                    <span>4. Costo y Ganancia</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8">
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 1: REGLA DE TRES SIMPLE (DIRECTA E INVERSA)                   -->
+        <!-- ===================================================================== -->
+        <section id="sec-simple" class="topic-section fade-in space-y-8">
+            
+            <!-- Selector de Subtipo (Directa vs Inversa) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tema 1</span>
+                        <h2 class="text-2xl font-bold text-slate-900">Regla de Tres Simple</h2>
+                    </div>
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start">
+                        <button onclick="setSimpleMode('directa')" id="btn-simple-directa" class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow transition">
+                            Directa (A ↑ B ↑)
+                        </button>
+                        <button onclick="setSimpleMode('inversa')" id="btn-simple-inversa" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                            Inversa (A ↑ B ↓)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Explicación Conceptual -->
+                <div id="simple-concept-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Se llena dinámicamente según Directa o Inversa -->
+                </div>
+            </div>
+
+            <!-- Ejemplo Resuelto Paso a Paso -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm uppercase tracking-wide mb-2">
+                    <i class="fa-solid fa-book-open"></i> Caso Práctico Resuelto Paso a Paso
+                </div>
+                <div id="simple-example-content">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Simulador Interactivo Paso a Paso -->
+            <div class="bg-white rounded-2xl shadow-md border-2 border-blue-100 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">
+                            <i class="fa-solid fa-calculator"></i> Simulador Interactivo
+                        </span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Resuelve tu propio problema de Regla de 3 Simple</h3>
+                    </div>
+                    <button onclick="randomizeSimple()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm rounded-xl border border-indigo-200 transition cursor-pointer">
+                        <i class="fa-solid fa-dice"></i> Generar nuevo ejemplo
+                    </button>
+                </div>
+
+                <!-- Inputs del Simulador -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6">
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold text-slate-500 uppercase">Nombres de las Magnitudes (Opcional)</div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">Magnitud 1 (Ej: Cuadernos)</label>
+                                <input type="text" id="sim-s-mag1" value="Cuadernos" oninput="calculateSimple()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">Magnitud 2 (Ej: Dólares)</label>
+                                <input type="text" id="sim-s-mag2" value="Dólares ($)" oninput="calculateSimple()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold text-slate-500 uppercase">Valores Numéricos</div>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-blue-700 mb-1">Valor A</label>
+                                <input type="number" id="sim-s-a" value="4" step="any" oninput="calculateSimple()" class="w-full px-3 py-2 bg-white border border-blue-300 rounded-lg text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-blue-700 mb-1">Valor B</label>
+                                <input type="number" id="sim-s-b" value="12" step="any" oninput="calculateSimple()" class="w-full px-3 py-2 bg-white border border-blue-300 rounded-lg text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-indigo-700 mb-1">Valor C (Nuevo)</label>
+                                <input type="number" id="sim-s-c" value="7" step="any" oninput="calculateSimple()" class="w-full px-3 py-2 bg-white border border-indigo-300 rounded-lg text-sm font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultado Dinámico Paso a Paso -->
+                <div id="sim-simple-output" class="space-y-4"></div>
+            </div>
+
+            <!-- Mini-Quiz Práctico -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl shadow-lg p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+                        <i class="fa-solid fa-pen-to-square"></i> Práctica Guiada - Tema 1
+                    </span>
+                    <button onclick="newQuiz('simple')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        <i class="fa-solid fa-rotate"></i> Cambiar pregunta
+                    </button>
+                </div>
+                <div id="quiz-simple-container"></div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 2: REGLA DE TRES COMPUESTA                                    -->
+        <!-- ===================================================================== -->
+        <section id="sec-compuesta" class="topic-section hidden fade-in space-y-8">
+            
+            <!-- Explicación Conceptual -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tema 2</span>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Regla de Tres Compuesta</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            <strong>¿Qué es?</strong> Es una extensión de la regla de tres simple que se utiliza cuando intervienen <strong>tres o más magnitudes</strong> (variables) relacionadas entre sí, y deseamos hallar un valor desconocido a partir de varias condiciones conocidas.
+                        </p>
+                        <p>
+                            <strong>¿Cómo se resuelve sin equivocarse? (Método de los Signos / Proporciones):</strong>
+                        </p>
+                        <ol class="list-decimal list-inside space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+                            <li><strong>Identifica la columna de la incógnita (X)</strong> y coloca siempre un signo <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded">(+)</span> arriba de ella.</li>
+                            <li><strong>Compara cada magnitud por separado</strong> únicamente con la magnitud de la incógnita (suponiendo que las demás no cambian).</li>
+                            <li>Si la relación es <strong>Directa</strong>: coloca <span class="px-1.5 py-0.5 bg-rose-100 text-rose-800 font-bold rounded">(-)</span> arriba y <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded">(+)</span> abajo.</li>
+                            <li>Si la relación es <strong>Inversa</strong>: coloca <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded">(+)</span> arriba y <span class="px-1.5 py-0.5 bg-rose-100 text-rose-800 font-bold rounded">(-)</span> abajo.</li>
+                            <li><strong>Fórmula mágica:</strong> Multiplica todos los valores con signo <span class="font-bold text-emerald-700">(+)</span> arriba y divide entre la multiplicación de todos los valores con signo <span class="font-bold text-rose-700">(-)</span> abajo.</li>
+                        </ol>
+                    </div>
+                    <div class="math-box p-5 rounded-xl flex flex-col justify-center">
+                        <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wide mb-3 text-center">Estructura General</h4>
+                        <div class="bg-white p-3 rounded-lg shadow-inner text-center text-xs sm:text-sm space-y-2 border border-slate-200">
+                            <div class="grid grid-cols-3 font-bold text-slate-700 border-b pb-1">
+                                <span>Mag. 1</span>
+                                <span>Mag. 2</span>
+                                <span class="text-blue-600">Incógnita</span>
+                            </div>
+                            <div class="grid grid-cols-3 text-slate-600">
+                                <span>A₁</span>
+                                <span>B₁</span>
+                                <span class="font-bold text-emerald-600">C₁ (+)</span>
+                            </div>
+                            <div class="grid grid-cols-3 text-slate-600">
+                                <span>A₂</span>
+                                <span>B₂</span>
+                                <span class="font-bold text-blue-600">X</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center text-sm font-semibold text-slate-800 bg-white/80 p-3 rounded-lg">
+                            X = <div class="fraction"><span class="top text-emerald-700">Producto de los (+)</span><span class="bottom text-rose-700">Producto de los (-)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo Resuelto Paso a Paso -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm uppercase tracking-wide mb-2">
+                    <i class="fa-solid fa-book-open"></i> Caso Práctico Resuelto Paso a Paso (Mixta: Directa + Inversa)
+                </div>
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-5 text-slate-800 text-sm sm:text-base">
+                    <strong>Problema:</strong> Si <strong>6 obreros</strong> trabajando <strong>8 horas diarias</strong> construyen un muro en <strong>10 días</strong>, ¿cuántos días tardarán <strong>12 obreros</strong> trabajando <strong>5 horas diarias</strong> para construir el mismo muro?
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="font-bold text-blue-800">Paso 1: Ordenar las magnitudes y datos</div>
+                        <table class="w-full text-center border-collapse bg-white rounded-lg overflow-hidden shadow-xs">
+                            <thead class="bg-slate-200 text-slate-700 text-xs uppercase">
+                                <tr>
+                                    <th class="p-2">Obreros</th>
+                                    <th class="p-2">Horas/día</th>
+                                    <th class="p-2 bg-blue-100 text-blue-900">Días (Incógnita)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="p-2 font-semibold">6 <span class="text-xs text-emerald-600 font-bold">(+)</span></td>
+                                    <td class="p-2 font-semibold">8 <span class="text-xs text-emerald-600 font-bold">(+)</span></td>
+                                    <td class="p-2 font-semibold bg-blue-50/50">10 <span class="text-xs text-emerald-600 font-bold">(+)</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 font-semibold">12 <span class="text-xs text-rose-600 font-bold">(-)</span></td>
+                                    <td class="p-2 font-semibold">5 <span class="text-xs text-rose-600 font-bold">(-)</span></td>
+                                    <td class="p-2 font-bold text-blue-600 bg-blue-50/50">X</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="font-bold text-blue-800">Paso 2: Analizar cada relación con "Días"</div>
+                        <ul class="space-y-2 text-slate-700">
+                            <li>
+                                <i class="fa-solid fa-arrow-right-arrow-left text-indigo-500 mr-1"></i>
+                                <strong>Obreros vs. Días:</strong> A <em>más</em> obreros, tardarán <em>menos</em> días. Es <strong>INVERSA</strong> → Arriba <span class="text-emerald-700 font-bold">(+)</span>, abajo <span class="text-rose-700 font-bold">(-)</span>.
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-arrow-right-arrow-left text-indigo-500 mr-1"></i>
+                                <strong>Horas/día vs. Días:</strong> Si trabajan <em>menos</em> horas al día, necesitarán <em>más</em> días. Es <strong>INVERSA</strong> → Arriba <span class="text-emerald-700 font-bold">(+)</span>, abajo <span class="text-rose-700 font-bold">(-)</span>.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="md:col-span-2 p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="font-bold text-emerald-900">Paso 3: Plantear ecuación, simplificar y concluir</div>
+                            <p class="text-slate-700">
+                                X = <span class="fraction"><span class="top">6 × 8 × 10</span><span class="bottom">12 × 5</span></span> = <span class="fraction"><span class="top">480</span><span class="bottom">60</span></span> = <strong class="text-lg text-emerald-700">8 días</strong>
+                            </p>
+                        </div>
+                        <div class="bg-white px-4 py-3 rounded-xl border border-emerald-200 text-slate-800 font-medium text-xs sm:text-sm">
+                            <strong>Conclusión:</strong> Los 12 obreros trabajando 5 horas diarias tardarán <strong>8 días</strong> en terminar el muro.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulador Interactivo de Regla de 3 Compuesta -->
+            <div class="bg-white rounded-2xl shadow-md border-2 border-blue-100 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">
+                            <i class="fa-solid fa-calculator"></i> Simulador Compuesto (3 Magnitudes)
+                        </span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Calculadora Paso a Paso de Regla de 3 Compuesta</h3>
+                    </div>
+                    <button onclick="randomizeCompuesta()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm rounded-xl border border-indigo-200 transition cursor-pointer">
+                        <i class="fa-solid fa-dice"></i> Generar nuevo ejemplo
+                    </button>
+                </div>
+
+                <!-- Grid de configuración de magnitudes -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                    <!-- Magnitud 1 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-slate-500">Magnitud 1</span>
+                            <select id="comp-rel1" onchange="calculateCompuesta()" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2 py-1 text-blue-700 focus:outline-none">
+                                <option value="directa">Relación Directa con X</option>
+                                <option value="inversa">Relación Inversa con X</option>
+                            </select>
+                        </div>
+                        <input type="text" id="comp-name1" value="Máquinas" oninput="calculateCompuesta()" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-medium">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs text-slate-500">Dato Inicial (A₁)</label>
+                                <input type="number" id="comp-a1" value="4" step="any" oninput="calculateCompuesta()" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-500">Dato Nuevo (A₂)</label>
+                                <input type="number" id="comp-a2" value="6" step="any" oninput="calculateCompuesta()" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-bold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Magnitud 2 -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-slate-500">Magnitud 2</span>
+                            <select id="comp-rel2" onchange="calculateCompuesta()" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2 py-1 text-blue-700 focus:outline-none">
+                                <option value="directa">Relación Directa con X</option>
+                                <option value="inversa">Relación Inversa con X</option>
+                            </select>
+                        </div>
+                        <input type="text" id="comp-name2" value="Horas" oninput="calculateCompuesta()" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-medium">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs text-slate-500">Dato Inicial (B₁)</label>
+                                <input type="number" id="comp-b1" value="5" step="any" oninput="calculateCompuesta()" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-500">Dato Nuevo (B₂)</label>
+                                <input type="number" id="comp-b2" value="8" step="any" oninput="calculateCompuesta()" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-bold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Magnitud 3 (Incógnita) -->
+                    <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase text-blue-700">Magnitud 3 (Incógnita X)</span>
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Base (+)</span>
+                        </div>
+                        <input type="text" id="comp-name3" value="Piezas fabricadas" oninput="calculateCompuesta()" class="w-full px-3 py-1.5 bg-white border border-blue-300 rounded-lg text-sm font-medium">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs text-blue-800">Dato Inicial (C₁)</label>
+                                <input type="number" id="comp-c1" value="200" step="any" oninput="calculateCompuesta()" class="w-full px-3 py-1.5 bg-white border border-blue-300 rounded-lg text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-blue-800">Dato Nuevo</label>
+                                <div class="w-full px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm font-bold text-center">X = ?</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Salida Dinámica -->
+                <div id="sim-compuesta-output" class="space-y-4"></div>
+            </div>
+
+            <!-- Mini-Quiz Práctico -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl shadow-lg p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+                        <i class="fa-solid fa-pen-to-square"></i> Práctica Guiada - Tema 2
+                    </span>
+                    <button onclick="newQuiz('compuesta')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        <i class="fa-solid fa-rotate"></i> Cambiar pregunta
+                    </button>
+                </div>
+                <div id="quiz-compuesta-container"></div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 3: PORCENTAJES                                                -->
+        <!-- ===================================================================== -->
+        <section id="sec-porcentaje" class="topic-section hidden fade-in space-y-8">
+            
+            <!-- Selector de Subcaso de Porcentaje -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tema 3</span>
+                        <h2 class="text-2xl font-bold text-slate-900">Porcentajes y Variaciones Porcentuales</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-xl">
+                        <button onclick="setPctMode('basico')" id="btn-pct-basico" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition">
+                            % de un número
+                        </button>
+                        <button onclick="setPctMode('aumento')" id="btn-pct-aumento" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                            Aumento (+%)
+                        </button>
+                        <button onclick="setPctMode('descuento')" id="btn-pct-descuento" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                            Descuento (-%)
+                        </button>
+                        <button onclick="setPctMode('proporcion')" id="btn-pct-proporcion" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                            ¿Qué % es X de Y?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Explicación Conceptual Dinámica -->
+                <div id="pct-concept-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- Ejemplo Resuelto Paso a Paso -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm uppercase tracking-wide mb-2">
+                    <i class="fa-solid fa-book-open"></i> Caso Práctico Resuelto Paso a Paso
+                </div>
+                <div id="pct-example-content"></div>
+            </div>
+
+            <!-- Simulador Interactivo de Porcentajes -->
+            <div class="bg-white rounded-2xl shadow-md border-2 border-blue-100 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">
+                            <i class="fa-solid fa-calculator"></i> Simulador de Porcentajes
+                        </span>
+                        <h3 id="sim-pct-title" class="text-xl font-bold text-slate-900 mt-1">Calcula el porcentaje paso a paso</h3>
+                    </div>
+                    <button onclick="randomizePct()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm rounded-xl border border-indigo-200 transition cursor-pointer">
+                        <i class="fa-solid fa-dice"></i> Generar nuevo ejemplo
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6">
+                    <div>
+                        <label id="sim-pct-label1" class="block text-xs font-bold text-blue-700 uppercase mb-1">Porcentaje (%)</label>
+                        <input type="number" id="sim-pct-val1" value="15" step="any" oninput="calculatePct()" class="w-full px-3 py-2.5 bg-white border border-blue-300 rounded-lg text-base font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label id="sim-pct-label2" class="block text-xs font-bold text-indigo-700 uppercase mb-1">Cantidad Total</label>
+                        <input type="number" id="sim-pct-val2" value="240" step="any" oninput="calculatePct()" class="w-full px-3 py-2.5 bg-white border border-indigo-300 rounded-lg text-base font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div id="sim-pct-output" class="space-y-4"></div>
+            </div>
+
+            <!-- Mini-Quiz Práctico -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl shadow-lg p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+                        <i class="fa-solid fa-pen-to-square"></i> Práctica Guiada - Tema 3
+                    </span>
+                    <button onclick="newQuiz('porcentaje')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        <i class="fa-solid fa-rotate"></i> Cambiar pregunta
+                    </button>
+                </div>
+                <div id="quiz-porcentaje-container"></div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 4: COSTO, PRECIO DE VENTA Y GANANCIA                          -->
+        <!-- ===================================================================== -->
+        <section id="sec-ganancia" class="topic-section hidden fade-in space-y-8">
+            
+            <!-- Selector de Enfoque Comercial -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tema 4</span>
+                        <h2 class="text-2xl font-bold text-slate-900">Costo, Precio de Venta y Ganancia</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-xl">
+                        <button onclick="setBizMode('sobre_costo')" id="btn-biz-costo" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition">
+                            Margen sobre Costo (Markup)
+                        </button>
+                        <button onclick="setBizMode('sobre_venta')" id="btn-biz-venta" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                            Margen sobre Venta (Margin)
+                        </button>
+                        <button onclick="setBizMode('unitario_neta')" id="btn-biz-unitario" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                            Costo Unitario y Ganancia Neta
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Explicación Conceptual Dinámica -->
+                <div id="biz-concept-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- Ejemplo Resuelto Paso a Paso -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm uppercase tracking-wide mb-2">
+                    <i class="fa-solid fa-book-open"></i> Caso Práctico Resuelto Paso a Paso
+                </div>
+                <div id="biz-example-content"></div>
+            </div>
+
+            <!-- Simulador Comercial Interactivo -->
+            <div class="bg-white rounded-2xl shadow-md border-2 border-blue-100 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">
+                            <i class="fa-solid fa-cash-register"></i> Simulador Financiero Comercial
+                        </span>
+                        <h3 id="sim-biz-title" class="text-xl font-bold text-slate-900 mt-1">Calcula Precio de Venta, Margen y Ganancia</h3>
+                    </div>
+                    <button onclick="randomizeBiz()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm rounded-xl border border-indigo-200 transition cursor-pointer">
+                        <i class="fa-solid fa-dice"></i> Generar nuevo caso comercial
+                    </button>
+                </div>
+
+                <!-- Inputs dinámicos según modo comercial -->
+                <div id="sim-biz-inputs" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6"></div>
+
+                <!-- Salida Dinámica Paso a Paso -->
+                <div id="sim-biz-output" class="space-y-4"></div>
+            </div>
+
+            <!-- Mini-Quiz Práctico -->
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl shadow-lg p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+                        <i class="fa-solid fa-pen-to-square"></i> Práctica Guiada - Tema 4
+                    </span>
+                    <button onclick="newQuiz('ganancia')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        <i class="fa-solid fa-rotate"></i> Cambiar pregunta
+                    </button>
+                </div>
+                <div id="quiz-ganancia-container"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-6xl mx-auto px-4 text-center text-slate-500 text-xs sm:text-sm">
+            Herramienta Educativa Interactiva de Matemáticas Comerciales y Proporcionalidad &bull; Diseñada para el aprendizaje paso a paso.
+        </div>
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!-- LÓGICA JAVASCRIPT (SIMULADORES, EXPLICACIONES Y QUIZZES)                  -->
+    <!-- ========================================================================= -->
+    <script>
+        // Estado Global de la Aplicación
+        const state = {
+            activeTab: 'simple',
+            simpleMode: 'directa',
+            pctMode: 'basico',
+            bizMode: 'sobre_costo',
+            completedQuizzes: {
+                simple: false,
+                compuesta: false,
+                porcentaje: false,
+                ganancia: false
+            },
+            currentQuizData: {}
+        };
+
+        // Formateador de números limpio (hasta 2 decimales si es necesario)
+        function fmt(num) {
+            if (isNaN(num) || !isFinite(num)) return "0";
+            return Number.isInteger(num) ? num.toLocaleString('es-ES') : Number(num.toFixed(2)).toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+
+        function fmtMoney(num) {
+            if (isNaN(num) || !isFinite(num)) return "$0.00";
+            return "$" + Number(num.toFixed(2)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Navegación entre pestañas principales
+        function switchTopic(topic) {
+            state.activeTab = topic;
+            const topics = ['simple', 'compuesta', 'porcentaje', 'ganancia'];
+            
+            topics.forEach(t => {
+                const sec = document.getElementById(`sec-${t}`);
+                const tab = document.getElementById(`tab-${t}`);
+                if (t === topic) {
+                    sec.classList.remove('hidden');
+                    tab.classList.remove('tab-inactive', 'border', 'border-slate-200');
+                    tab.classList.add('tab-active');
+                } else {
+                    sec.classList.add('hidden');
+                    tab.classList.remove('tab-active');
+                    tab.classList.add('tab-inactive', 'border', 'border-slate-200');
+                }
+            });
+        }
+
+        // =========================================================================
+        // 1. LÓGICA DE REGLA DE TRES SIMPLE
+        // =========================================================================
+        function setSimpleMode(mode) {
+            state.simpleMode = mode;
+            const btnDir = document.getElementById('btn-simple-directa');
+            const btnInv = document.getElementById('btn-simple-inversa');
+
+            if (mode === 'directa') {
+                btnDir.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow transition cursor-pointer";
+                btnInv.className = "px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            } else {
+                btnInv.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow transition cursor-pointer";
+                btnDir.className = "px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            }
+
+            renderSimpleTheoryAndExample();
+            calculateSimple();
+        }
+
+        function renderSimpleTheoryAndExample() {
+            const conceptEl = document.getElementById('simple-concept-content');
+            const exampleEl = document.getElementById('simple-example-content');
+
+            if (state.simpleMode === 'directa') {
+                conceptEl.innerHTML = `
+                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p><strong>¿Qué es?</strong> Es un método para hallar un cuarto valor desconocido cuando conocemos tres valores de dos magnitudes que son <strong>directamente proporcionales</strong>.</p>
+                        <p><strong>¿Cuándo se usa?</strong> Cuando al aumentar una magnitud, la otra también aumenta en la misma proporción (o si una disminuye, la otra también disminuye). <em>Ejemplo: Más kilos de fruta cuestan más dinero; menos horas trabajadas producen menos piezas.</em></p>
+                        <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3 text-blue-900 text-sm">
+                            <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> <strong>Regla mnemotécnica:</strong> Se multiplica en <strong>CRUZ (en aspa)</strong> y se divide por el dato que queda solo frente a la X.
+                        </div>
+                    </div>
+                    <div class="math-box p-5 rounded-xl flex flex-col justify-center items-center text-center">
+                        <div class="text-xs font-bold uppercase text-slate-500 mb-2">Esquema y Fórmula Directa</div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 w-full text-sm font-semibold space-y-1 mb-3">
+                            <div class="flex justify-around"><span>A</span> <span>➔</span> <span>B</span></div>
+                            <div class="flex justify-around text-blue-600"><span>C</span> <span>➔</span> <span>X</span></div>
+                        </div>
+                        <div class="text-base font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-xs">
+                            X = <div class="fraction"><span class="top text-blue-600">C × B</span><span class="bottom text-slate-600">A</span></div>
+                        </div>
+                    </div>
+                `;
+
+                exampleEl.innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
+                        <strong>Problema:</strong> Si <strong>5 litros</strong> de pintura alcanzan para cubrir <strong>40 m²</strong> de pared, ¿cuántos metros cuadrados se podrán pintar con <strong>8 litros</strong> de la misma pintura?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="font-bold text-blue-800 mb-1">1. Identificar y analizar</div>
+                            <p class="text-slate-600">Magnitudes: <strong>Litros</strong> y <strong>Metros²</strong>.<br>A <em>más</em> litros, se pintan <em>más</em> metros². Es proporcionalidad <strong>DIRECTA</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="font-bold text-blue-800 mb-1">2. Plantear y despejar</div>
+                            <p class="text-slate-600 font-mono text-xs bg-white p-2 rounded border mb-1">5 litros ➔ 40 m²<br>8 litros ➔ X m²</p>
+                            <p class="text-slate-700">Multiplicamos en cruz: <strong>X = (8 × 40) ÷ 5</strong></p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                            <div class="font-bold text-emerald-900 mb-1">3. Resultado y conclusión</div>
+                            <p class="text-slate-700">X = 320 ÷ 5 = <strong class="text-lg text-emerald-700">64 m²</strong><br>Con 8 litros se cubrirán <strong>64 metros cuadrados</strong>.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                conceptEl.innerHTML = `
+                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p><strong>¿Qué es?</strong> Es un procedimiento para hallar un valor desconocido cuando conocemos tres datos de dos magnitudes que son <strong>inversamente proporcionales</strong>.</p>
+                        <p><strong>¿Cuándo se usa?</strong> Cuando al aumentar una magnitud, la otra disminuye en la misma proporción (o viceversa). <em>Ejemplo: A mayor velocidad de un auto, menor tiempo tarda en llegar; más trabajadores terminan una obra en menos días.</em></p>
+                        <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3 text-indigo-900 text-sm">
+                            <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> <strong>Regla mnemotécnica:</strong> Se multiplica <strong>EN LÍNEA RECTA (horizontal)</strong> los dos datos superiores y se divide por el dato inferior.
+                        </div>
+                    </div>
+                    <div class="math-box p-5 rounded-xl flex flex-col justify-center items-center text-center">
+                        <div class="text-xs font-bold uppercase text-slate-500 mb-2">Esquema y Fórmula Inversa</div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 w-full text-sm font-semibold space-y-1 mb-3">
+                            <div class="flex justify-around"><span>A</span> <span>➔</span> <span>B</span></div>
+                            <div class="flex justify-around text-indigo-600"><span>C</span> <span>➔</span> <span>X</span></div>
+                        </div>
+                        <div class="text-base font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-xs">
+                            X = <div class="fraction"><span class="top text-indigo-600">A × B</span><span class="bottom text-slate-600">C</span></div>
+                        </div>
+                    </div>
+                `;
+
+                exampleEl.innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
+                        <strong>Problema:</strong> Un vehículo viaja a una velocidad constante de <strong>60 km/h</strong> y tarda <strong>4 horas</strong> en llegar a su destino. ¿Cuánto tiempo tardará si aumenta su velocidad a <strong>80 km/h</strong>?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="font-bold text-indigo-800 mb-1">1. Identificar y analizar</div>
+                            <p class="text-slate-600">Magnitudes: <strong>Velocidad</strong> y <strong>Tiempo</strong>.<br>A <em>mayor</em> velocidad, tarda <em>menos</em> tiempo. Es proporcionalidad <strong>INVERSA</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="font-bold text-indigo-800 mb-1">2. Plantear y despejar</div>
+                            <p class="text-slate-600 font-mono text-xs bg-white p-2 rounded border mb-1">60 km/h ➔ 4 horas<br>80 km/h ➔ X horas</p>
+                            <p class="text-slate-700">Multiplicamos en línea: <strong>X = (60 × 4) ÷ 80</strong></p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                            <div class="font-bold text-emerald-900 mb-1">3. Resultado y conclusión</div>
+                            <p class="text-slate-700">X = 240 ÷ 80 = <strong class="text-lg text-emerald-700">3 horas</strong><br>A 80 km/h tardará solamente <strong>3 horas</strong>.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function calculateSimple() {
+            const mag1 = document.getElementById('sim-s-mag1').value.trim() || 'Unidades';
+            const mag2 = document.getElementById('sim-s-mag2').value.trim() || 'Valor';
+            const a = parseFloat(document.getElementById('sim-s-a').value);
+            const b = parseFloat(document.getElementById('sim-s-b').value);
+            const c = parseFloat(document.getElementById('sim-s-c').value);
+            const out = document.getElementById('sim-simple-output');
+
+            if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0 || c === 0) {
+                out.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-sm">Por favor, ingresa valores numéricos válidos mayores a cero en A, B y C.</div>`;
+                return;
+            }
+
+            let res, num, den, formulaDesc, arrowDesc;
+            if (state.simpleMode === 'directa') {
+                num = c * b;
+                den = a;
+                res = num / den;
+                formulaDesc = `(${fmt(c)} × ${fmt(b)}) ÷ ${fmt(a)}`;
+                arrowDesc = `Como es <strong>Directa</strong>, multiplicamos en cruz (<strong>${fmt(c)} × ${fmt(b)}</strong>) y dividimos entre <strong>${fmt(a)}</strong>.`;
+            } else {
+                num = a * b;
+                den = c;
+                res = num / den;
+                formulaDesc = `(${fmt(a)} × ${fmt(b)}) ÷ ${fmt(c)}`;
+                arrowDesc = `Como es <strong>Inversa</strong>, multiplicamos en línea recta (<strong>${fmt(a)} × ${fmt(b)}</strong>) y dividimos entre <strong>${fmt(c)}</strong>.`;
+            }
+
+            out.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold uppercase text-blue-600">Paso 1: Planteamiento</span>
+                        <div class="mt-2 bg-white p-3 rounded-lg border border-slate-200 font-mono text-xs sm:text-sm space-y-1">
+                            <div>Si <strong>${fmt(a)}</strong> ${mag1} ➔ <strong>${fmt(b)}</strong> ${mag2}</div>
+                            <div class="text-blue-700">Entonces <strong>${fmt(c)}</strong> ${mag1} ➔ <strong>X</strong> ${mag2}</div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold uppercase text-blue-600">Paso 2: Operación</span>
+                        <p class="mt-1 text-slate-600 text-xs sm:text-sm">${arrowDesc}</p>
+                        <div class="mt-2 font-bold text-slate-800 bg-white p-2 rounded border border-slate-200 text-center">
+                            X = ${formulaDesc} = ${fmt(num)} ÷ ${fmt(den)}
+                        </div>
+                    </div>
+                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 flex flex-col justify-center">
+                        <span class="text-xs font-bold uppercase text-emerald-700">Paso 3: Resultado Final</span>
+                        <div class="text-2xl font-extrabold text-emerald-700 mt-1">X = ${fmt(res)} ${mag2}</div>
+                        <p class="text-xs text-emerald-800 mt-1">Para <strong>${fmt(c)} ${mag1}</strong> corresponden <strong>${fmt(res)} ${mag2}</strong>.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function randomizeSimple() {
+            const directExamples = [
+                { m1: 'Kilos de manzana', m2: 'Dólares ($)', a: 3, b: 7.5, c: 8 },
+                { m1: 'Horas trabajadas', m2: 'Piezas armadas', a: 4, b: 36, c: 9 },
+                { m1: 'Litros de gasolina', m2: 'Kilómetros', a: 5, b: 65, c: 14 },
+                { m1: 'Camisetas', m2: 'Dólares ($)', a: 6, b: 90, c: 11 }
+            ];
+            const inverseExamples = [
+                { m1: 'Pintores', m2: 'Horas de trabajo', a: 3, b: 12, c: 6 },
+                { m1: 'Velocidad (km/h)', m2: 'Horas de viaje', a: 50, b: 6, c: 75 },
+                { m1: 'Grifos abiertos', m2: 'Minutos en llenar', a: 2, b: 45, c: 5 },
+                { m1: 'Obreros', m2: 'Días de obra', a: 8, b: 15, c: 12 }
+            ];
+            const pool = state.simpleMode === 'directa' ? directExamples : inverseExamples;
+            const item = pool[Math.floor(Math.random() * pool.length)];
+
+            document.getElementById('sim-s-mag1').value = item.m1;
+            document.getElementById('sim-s-mag2').value = item.m2;
+            document.getElementById('sim-s-a').value = item.a;
+            document.getElementById('sim-s-b').value = item.b;
+            document.getElementById('sim-s-c').value = item.c;
+            calculateSimple();
+        }
+
+        // =========================================================================
+        // 2. LÓGICA DE REGLA DE TRES COMPUESTA
+        // =========================================================================
+        function calculateCompuesta() {
+            const n1 = document.getElementById('comp-name1').value.trim() || 'Mag. 1';
+            const n2 = document.getElementById('comp-name2').value.trim() || 'Mag. 2';
+            const n3 = document.getElementById('comp-name3').value.trim() || 'Incógnita';
+
+            const rel1 = document.getElementById('comp-rel1').value;
+            const rel2 = document.getElementById('comp-rel2').value;
+
+            const a1 = parseFloat(document.getElementById('comp-a1').value);
+            const a2 = parseFloat(document.getElementById('comp-a2').value);
+            const b1 = parseFloat(document.getElementById('comp-b1').value);
+            const b2 = parseFloat(document.getElementById('comp-b2').value);
+            const c1 = parseFloat(document.getElementById('comp-c1').value);
+
+            const out = document.getElementById('sim-compuesta-output');
+
+            if ([a1, a2, b1, b2, c1].some(v => isNaN(v) || v <= 0)) {
+                out.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-sm">Ingresa valores numéricos positivos mayores a cero en todos los campos.</div>`;
+                return;
+            }
+
+            // Asignación de signos según método práctico
+            // C1 siempre lleva (+)
+            let numeradores = [c1];
+            let denominadores = [];
+            let signA1, signA2, signB1, signB2;
+
+            if (rel1 === 'directa') {
+                signA1 = '(-)'; signA2 = '(+)';
+                numeradores.push(a2);
+                denominadores.push(a1);
+            } else {
+                signA1 = '(+)'; signA2 = '(-)';
+                numeradores.push(a1);
+                denominadores.push(a2);
+            }
+
+            if (rel2 === 'directa') {
+                signB1 = '(-)'; signB2 = '(+)';
+                numeradores.push(b2);
+                denominadores.push(b1);
+            } else {
+                signB1 = '(+)'; signB2 = '(-)';
+                numeradores.push(b1);
+                denominadores.push(b2);
+            }
+
+            const prodNum = numeradores.reduce((acc, v) => acc * v, 1);
+            const prodDen = denominadores.reduce((acc, v) => acc * v, 1);
+            const res = prodNum / prodDen;
+
+            out.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold uppercase text-blue-600">Paso 1: Asignación de Signos</span>
+                        <table class="w-full text-center mt-2 bg-white rounded border border-slate-200 text-xs">
+                            <thead class="bg-slate-100 font-bold">
+                                <tr><th class="p-1.5">${n1}</th><th class="p-1.5">${n2}</th><th class="p-1.5 text-blue-700">${n3}</th></tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                <tr>
+                                    <td class="p-1.5">${fmt(a1)} <strong class="${signA1 === '(+)' ? 'text-emerald-600' : 'text-rose-600'}">${signA1}</strong></td>
+                                    <td class="p-1.5">${fmt(b1)} <strong class="${signB1 === '(+)' ? 'text-emerald-600' : 'text-rose-600'}">${signB1}</strong></td>
+                                    <td class="p-1.5">${fmt(c1)} <strong class="text-emerald-600">(+)</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-1.5">${fmt(a2)} <strong class="${signA2 === '(+)' ? 'text-emerald-600' : 'text-rose-600'}">${signA2}</strong></td>
+                                    <td class="p-1.5">${fmt(b2)} <strong class="${signB2 === '(+)' ? 'text-emerald-600' : 'text-rose-600'}">${signB2}</strong></td>
+                                    <td class="p-1.5 font-bold text-blue-600">X</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold uppercase text-blue-600">Paso 2: Multiplicación (+) / (-)</span>
+                        <div class="mt-2 bg-white p-3 rounded-lg border border-slate-200 text-center">
+                            X = <div class="fraction">
+                                <span class="top text-emerald-700">${numeradores.map(fmt).join(' × ')}</span>
+                                <span class="bottom text-rose-700">${denominadores.map(fmt).join(' × ')}</span>
+                            </div>
+                            <div class="mt-2 text-xs text-slate-600">X = ${fmt(prodNum)} ÷ ${fmt(prodDen)}</div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 flex flex-col justify-center">
+                        <span class="text-xs font-bold uppercase text-emerald-700">Paso 3: Resultado Final</span>
+                        <div class="text-2xl font-extrabold text-emerald-700 mt-1">X = ${fmt(res)} ${n3}</div>
+                        <p class="text-xs text-emerald-800 mt-1">Con <strong>${fmt(a2)} ${n1}</strong> y <strong>${fmt(b2)} ${n2}</strong> se obtienen <strong>${fmt(res)} ${n3}</strong>.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function randomizeCompuesta() {
+            const scenarios = [
+                { n1: 'Máquinas', r1: 'directa', a1: 4, a2: 6, n2: 'Horas', r2: 'directa', b1: 5, b2: 8, n3: 'Piezas', c1: 200 },
+                { n1: 'Obreros', r1: 'inversa', a1: 6, a2: 12, n2: 'Horas/día', r2: 'inversa', b1: 8, b2: 5, n3: 'Días', c1: 10 },
+                { n1: 'Camiones', r1: 'directa', a1: 3, a2: 5, n2: 'Viajes', r2: 'directa', b1: 4, b2: 6, n3: 'Toneladas', c1: 60 },
+                { n1: 'Impresoras', r1: 'inversa', a1: 2, a2: 4, n2: 'Libros', r2: 'directa', b1: 100, b2: 300, n3: 'Minutos', c1: 40 }
+            ];
+            const s = scenarios[Math.floor(Math.random() * scenarios.length)];
+            document.getElementById('comp-name1').value = s.n1;
+            document.getElementById('comp-rel1').value = s.r1;
+            document.getElementById('comp-a1').value = s.a1;
+            document.getElementById('comp-a2').value = s.a2;
+            document.getElementById('comp-name2').value = s.n2;
+            document.getElementById('comp-rel2').value = s.r2;
+            document.getElementById('comp-b1').value = s.b1;
+            document.getElementById('comp-b2').value = s.b2;
+            document.getElementById('comp-name3').value = s.n3;
+            document.getElementById('comp-c1').value = s.c1;
+            calculateCompuesta();
+        }
+
+        // =========================================================================
+        // 3. LÓGICA DE PORCENTAJES
+        // =========================================================================
+        function setPctMode(mode) {
+            state.pctMode = mode;
+            const modes = ['basico', 'aumento', 'descuento', 'proporcion'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`btn-pct-${m}`);
+                if (m === mode) {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition cursor-pointer";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+                }
+            });
+            renderPctTheoryAndExample();
+            calculatePct();
+        }
+
+        function renderPctTheoryAndExample() {
+            const conceptEl = document.getElementById('pct-concept-content');
+            const exampleEl = document.getElementById('pct-example-content');
+            const lbl1 = document.getElementById('sim-pct-label1');
+            const lbl2 = document.getElementById('sim-pct-label2');
+
+            if (state.pctMode === 'basico') {
+                lbl1.textContent = "Porcentaje a calcular (%)";
+                lbl2.textContent = "Cantidad Total";
+                conceptEl.innerHTML = `
+                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
+                        <p><strong>¿Qué es un porcentaje?</strong> Representa una fracción de una cantidad dividida en <strong>100 partes iguales</strong> (su símbolo es <strong>%</strong>). Calcular el <em>P%</em> de un número <em>N</em> significa tomar <em>P</em> partes de cada 100.</p>
+                        <p><strong>¿Cuándo se usa?</strong> Para calcular impuestos (IVA), comisiones de ventas, propinas o porciones de un presupuesto.</p>
+                    </div>
+                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center">
+                        <div class="text-xs font-bold uppercase text-slate-500 mb-2">Fórmula Directa</div>
+                        <div class="text-base font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-xs">
+                            Resultado = <div class="fraction"><span class="top text-blue-600">Porcentaje × Total</span><span class="bottom">100</span></div>
+                        </div>
+                    </div>
+                `;
+                exampleEl.innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
+                        <strong>Problema:</strong> Un vendedor gana una comisión del <strong>12%</strong> sobre sus ventas totales. Si este mes vendió <strong>$3,500</strong>, ¿cuánto dinero recibirá de comisión?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Convertir % a decimal:</strong><br>12% = 12 ÷ 100 = <strong>0.12</strong></div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Multiplicar por el total:</strong><br>$3,500 × 0.12 = <strong>$420</strong></div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Conclusión:</strong><br>El vendedor recibirá <strong class="text-emerald-700">$420.00</strong> de comisión.</div>
+                    </div>
+                `;
+            } else if (state.pctMode === 'aumento') {
+                lbl1.textContent = "Porcentaje de Aumento (+%)";
+                lbl2.textContent = "Valor Inicial";
+                conceptEl.innerHTML = `
+                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
+                        <p><strong>¿Qué es un aumento porcentual?</strong> Consiste en sumar un porcentaje adicional al valor original (que representa el 100%).</p>
+                        <p><strong>Atajo profesional:</strong> Si aumentas un <em>P%</em>, el nuevo valor será el <strong>(100 + P)%</strong> del original. Por ejemplo, aumentar 15% equivale a multiplicar directamente por <strong>1.15</strong>.</p>
+                    </div>
+                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center">
+                        <div class="text-xs font-bold uppercase text-slate-500 mb-2">Fórmula de Aumento</div>
+                        <div class="text-sm font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-xs">
+                            Valor Final = Inicial × (1 + <div class="fraction"><span class="top">P</span><span class="bottom">100</span></div>)
+                        </div>
+                    </div>
+                `;
+                exampleEl.innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
+                        <strong>Problema:</strong> El alquiler mensual de un local es de <strong>$800</strong>, y el contrato estipula un aumento anual del <strong>10%</strong>. ¿Cuál será el nuevo valor del alquiler?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Calcular el aumento:</strong><br>10% de $800 = $800 × 0.10 = <strong>$80</strong></div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Sumar al valor inicial:</strong><br>$800 + $80 = <strong>$880</strong> (o $800 × 1.10)</div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Conclusión:</strong><br>El nuevo alquiler mensual será de <strong class="text-emerald-700">$880.00</strong>.</div>
+                    </div>
+                `;
+            } else if (state.pctMode === 'descuento') {
+                lbl1.textContent = "Porcentaje de Descuento (-%)";
+                lbl2.textContent = "Precio Original";
+                conceptEl.innerHTML = `
+                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
+                        <p><strong>¿Qué es un descuento porcentual?</strong> Es la reducción de un porcentaje sobre el precio de lista original (100%).</p>
+                        <p><strong>Atajo profesional:</strong> Si te descuentan un <em>20%</em>, significa que terminas pagando el <strong>80%</strong> del precio original (100% - 20% = 80%, es decir, multiplicar por <strong>0.80</strong>).</p>
+                    </div>
+                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center">
+                        <div class="text-xs font-bold uppercase text-slate-500 mb-2">Fórmula de Descuento</div>
+                        <div class="text-sm font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-xs">
+                            Precio Final = Original × (1 - <div class="fraction"><span class="top">P</span><span class="bottom">100</span></div>)
+                        </div>
+                    </div>
+                `;
+                exampleEl.innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
+                        <strong>Problema:</strong> Una laptop cuesta <strong>$1,200</strong>, pero tiene un descuento de temporada del <strong>25%</strong>. ¿Cuánto dinero ahorras y cuánto pagas al final?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Calcular el ahorro:</strong><br>25% de $1,200 = $1,200 × 0.25 = <strong>$300</strong></div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Restar al precio original:</strong><br>$1,200 - $300 = <strong>$900</strong> (o $1,200 × 0.75)</div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Conclusión:</strong><br>Ahorras <strong>$300</strong> y pagas <strong class="text-emerald-700">$900.00</strong>.</div>
+                    </div>
+                `;
+            } else {
+                lbl1.textContent = "Parte (Valor X)";
+                lbl2.textContent = "Total (Valor Y)";
+                conceptEl.innerHTML = `
+                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
+                        <p><strong>¿Qué porcentaje es X de Y?</strong> Sirve para saber qué proporción o peso porcentual representa una parte <strong>(X)</strong> respecto a un total <strong>(Y)</strong>.</p>
+                        <p><strong>¿Cuándo se usa?</strong> Para saber el porcentaje de asistencia a un evento, el avance de una meta de ventas o la participación de un gasto en el presupuesto.</p>
+                    </div>
+                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center">
+                        <div class="text-xs font-bold uppercase text-slate-500 mb-2">Fórmula de Proporción</div>
+                        <div class="text-base font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-xs">
+                            % = (<div class="fraction"><span class="top text-blue-600">Parte (X)</span><span class="bottom text-indigo-600">Total (Y)</span></div>) × 100
+                        </div>
+                    </div>
+                `;
+                exampleEl.innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
+                        <strong>Problema:</strong> En una empresa hay <strong>150 empleados</strong> en total, y <strong>45</strong> de ellos trabajan de forma remota. ¿Qué porcentaje de la empresa trabaja remoto?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Dividir Parte entre Total:</strong><br>45 ÷ 150 = <strong>0.30</strong></div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Multiplicar por 100:</strong><br>0.30 × 100 = <strong>30%</strong></div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Conclusión:</strong><br>El <strong class="text-emerald-700">30%</strong> de los empleados trabaja remoto.</div>
+                    </div>
+                `;
+            }
+        }
+
+        function calculatePct() {
+            const v1 = parseFloat(document.getElementById('sim-pct-val1').value);
+            const v2 = parseFloat(document.getElementById('sim-pct-val2').value);
+            const out = document.getElementById('sim-pct-output');
+
+            if (isNaN(v1) || isNaN(v2) || v2 === 0) {
+                out.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-sm">Por favor, ingresa valores numéricos válidos (y el total debe ser distinto de cero).</div>`;
+                return;
+            }
+
+            if (state.pctMode === 'basico') {
+                const res = (v1 * v2) / 100;
+                out.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200"><strong>Paso 1: Factor decimal</strong><br>${fmt(v1)}% ÷ 100 = <strong>${fmt(v1 / 100)}</strong></div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200"><strong>Paso 2: Multiplicación</strong><br>${fmt(v2)} × ${fmt(v1 / 100)} = <strong>${fmt(res)}</strong></div>
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200"><strong>Resultado:</strong><br>El <strong>${fmt(v1)}%</strong> de <strong>${fmt(v2)}</strong> es <span class="text-xl font-extrabold text-emerald-700">${fmt(res)}</span></div>
+                    </div>
+                `;
+            } else if (state.pctMode === 'aumento') {
+                const inc = (v1 * v2) / 100;
+                const finalVal = v2 + inc;
+                out.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200"><strong>Paso 1: Calcular el aumento</strong><br>${fmt(v1)}% de ${fmt(v2)} = <strong>+${fmt(inc)}</strong></div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200"><strong>Paso 2: Sumar al inicial</strong><br>${fmt(v2)} + ${fmt(inc)} = <strong>${fmt(finalVal)}</strong></div>
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200"><strong>Valor Final con Aumento:</strong><br><span class="text-2xl font-extrabold text-emerald-700">${fmt(finalVal)}</span> <span class="text-xs block text-emerald-800">(Equivale al ${fmt(100 + v1)}% del inicial)</span></div>
+                    </div>
+                `;
+            } else if (state.pctMode === 'descuento') {
+                const disc = (v1 * v2) / 100;
+                const finalVal = v2 - disc;
+                out.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200"><strong>Paso 1: Calcular ahorro</strong><br>${fmt(v1)}% de ${fmt(v2)} = <strong>-${fmt(disc)}</strong></div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200"><strong>Paso 2: Restar al original</strong><br>${fmt(v2)} - ${fmt(disc)} = <strong>${fmt(finalVal)}</strong></div>
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200"><strong>Precio Final a Pagar:</strong><br><span class="text-2xl font-extrabold text-emerald-700">${fmt(finalVal)}</span> <span class="text-xs block text-emerald-800">(Pagas el ${fmt(100 - v1)}% del original)</span></div>
+                    </div>
+                `;
+            } else {
+                const pct = (v1 / v2) * 100;
+                out.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200"><strong>Paso 1: Razón o cociente</strong><br>${fmt(v1)} ÷ ${fmt(v2)} = <strong>${fmt(v1 / v2)}</strong></div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200"><strong>Paso 2: Convertir a %</strong><br>${fmt(v1 / v2)} × 100 = <strong>${fmt(pct)}%</strong></div>
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200"><strong>Conclusión:</strong><br><strong>${fmt(v1)}</strong> representa el <span class="text-2xl font-extrabold text-emerald-700">${fmt(pct)}%</span> de <strong>${fmt(v2)}</strong>.</div>
+                    </div>
+                `;
+            }
+        }
+
+        function randomizePct() {
+            if (state.pctMode === 'proporcion') {
+                const total = [80, 120, 200, 250, 500][Math.floor(Math.random() * 5)];
+                const part = Math.round(total * [0.15, 0.25, 0.3, 0.4, 0.65][Math.floor(Math.random() * 5)]);
+                document.getElementById('sim-pct-val1').value = part;
+                document.getElementById('sim-pct-val2').value = total;
+            } else {
+                const pct = [5, 10, 12, 15, 18, 20, 25, 30][Math.floor(Math.random() * 8)];
+                const base = [150, 240, 450, 800, 1250, 3000][Math.floor(Math.random() * 6)];
+                document.getElementById('sim-pct-val1').value = pct;
+                document.getElementById('sim-pct-val2').value = base;
+            }
+            calculatePct();
+        }
+
+        // =========================================================================
+        // 4. LÓGICA DE COSTO, PRECIO DE VENTA Y GANANCIA
+        // =========================================================================
+        function setBizMode(mode) {
+            state.bizMode = mode;
+            const map = {
+                'sobre_costo': 'btn-biz-costo',
+                'sobre_venta': 'btn-biz-venta',
+                'unitario_neta': 'btn-biz-unitario'
+            };
+            Object.keys(map).forEach(k => {
+                const btn = document.getElementById(map[k]);
+                if (k === mode) {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition cursor-pointer";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+                }
+            });
+            renderBizTheoryAndExample();
+            renderBizInputs();
+            calculateBiz();
+        }
+
+        function renderBizTheoryAndExample() {
+            const conceptEl = document.getElementById('biz-concept-content');
+            const exampleEl = document.getElementById('biz-example-content');
+
+            if (state.bizMode === 'sobre_costo') {
+                conceptEl.innerHTML = `
+                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
+                        <p><strong>¿Qué es el Margen sobre el Costo (Markup)?</strong> Es el porcentaje de utilidad que se agrega directamente encima de lo que te costó comprar o fabricar un producto.</p>
+                        <p><strong>¿Cuándo se usa?</strong> Muy común en comercios minoristas y tiendas que aplican un porcentaje fijo de ganancia sobre sus facturas de compra (ej: "le gano un 30% sobre lo que me cuesta").</p>
+                    </div>
+                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center space-y-2">
+                        <div class="text-xs font-bold uppercase text-slate-500">Fórmulas (Sobre Costo)</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800 bg-white px-3 py-2 rounded-lg w-full">
+                            Ganancia = Costo × (% ÷ 100)<br>
+                            Precio Venta = Costo + Ganancia
+                        </div>
+                    </div>
+                `;
+                exampleEl.innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
+                        <strong>Problema:</strong> Compras un par de zapatillas al por mayor en <strong>$50</strong> (Costo) y deseas obtener una ganancia del <strong>40% sobre el costo</strong>. ¿A qué precio debes venderlas?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Calcular la Ganancia ($):</strong><br>$50 × 0.40 = <strong>$20.00</strong> de utilidad</div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Sumar al Costo:</strong><br>$50 + $20 = <strong>$70.00</strong> Precio de Venta</div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Dato clave:</strong><br>Aunque ganaste 40% sobre el costo, esos $20 representan el <strong>28.57%</strong> del precio final ($70).</div>
+                    </div>
+                `;
+            } else if (state.bizMode === 'sobre_venta') {
+                conceptEl.innerHTML = `
+                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
+                        <p><strong>¿Qué es el Margen sobre el Precio de Venta (Gross Margin)?</strong> Es el porcentaje del <strong>precio final al público</strong> que queda como ganancia libre después de cubrir el costo. ¡Es el estándar en contabilidad y finanzas empresariales!</p>
+                        <p><strong>¡Cuidado con el error más común!</strong> Si un producto cuesta $60 y quieres un <strong>40% de margen sobre la venta</strong>, NO es $60 + 40% ($84). Debes dividir el costo entre <strong>(1 - 0.40) = 0.60</strong>, lo que da <strong>$100</strong> (así, $40 de ganancia es exactamente el 40% de $100).</p>
+                    </div>
+                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center">
+                        <div class="text-xs font-bold uppercase text-slate-500 mb-2">Fórmula Margen Real</div>
+                        <div class="text-sm font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-xs">
+                            Precio Venta = <div class="fraction"><span class="top text-blue-600">Costo</span><span class="bottom text-indigo-600">1 - (% Margen ÷ 100)</span></div>
+                        </div>
+                    </div>
+                `;
+                exampleEl.innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
+                        <strong>Problema:</strong> Fabricar un bolso cuesta <strong>$42</strong>. La empresa exige que la ganancia represente el <strong>30% del precio de venta final</strong>. ¿Cuál debe ser el precio de venta?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Proporción del Costo:</strong><br>Si ganancia es 30%, el costo es el 70% (<strong>0.70</strong>) del precio.</div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Dividir Costo entre 0.70:</strong><br>$42 ÷ 0.70 = <strong>$60.00</strong> Precio de Venta</div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Comprobación:</strong><br>Ganancia = $60 - $42 = <strong>$18</strong>. Y $18 es exactamente el <strong>30%</strong> de $60.</div>
+                    </div>
+                `;
+            } else {
+                conceptEl.innerHTML = `
+                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
+                        <p><strong>Costo Unitario y Ganancia Neta:</strong> Para saber si un lote o negocio es realmente rentable, debes dividir todos tus costos (compra + envío + empaque + gastos) entre la cantidad de unidades producidas o compradas.</p>
+                        <p><strong>Ganancia Neta Total:</strong> Es el dinero real que te queda en el bolsillo tras multiplicar las unidades vendidas por su precio y restar los costos totales y gastos operativos.</p>
+                    </div>
+                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center space-y-2">
+                        <div class="text-xs font-bold uppercase text-slate-500">Fórmulas de Lote</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-800 bg-white px-3 py-2 rounded-lg w-full">
+                            Costo Unitario = Costo Total ÷ Unidades<br>
+                            Ganancia Neta = Ingresos - Costo Total
+                        </div>
+                    </div>
+                `;
+                exampleEl.innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
+                        <strong>Problema:</strong> Compras una caja con <strong>50 termos</strong> por <strong>$400</strong>, pagas <strong>$50</strong> de envío y <strong>$25</strong> en etiquetas (Costo Total = $475). Si vendes cada termo a <strong>$14</strong>, ¿cuál es tu costo unitario y tu ganancia neta?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Costo Unitario Real:</strong><br>$475 ÷ 50 termos = <strong>$9.50</strong> por termo</div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Ingresos Totales:</strong><br>50 termos × $14 = <strong>$700.00</strong> en ventas</div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Ganancia Neta:</strong><br>$700 - $475 = <strong class="text-emerald-700">$225.00</strong> ($4.50 por unidad)</div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderBizInputs() {
+            const container = document.getElementById('sim-biz-inputs');
+            if (state.bizMode === 'sobre_costo' || state.bizMode === 'sobre_venta') {
+                const labelPct = state.bizMode === 'sobre_costo' ? '% Ganancia sobre Costo' : '% Margen sobre Venta (máx 99%)';
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-blue-700 uppercase mb-1">Costo del Producto ($)</label>
+                            <input type="number" id="biz-cost" value="60" step="any" oninput="calculateBiz()" class="w-full px-3 py-2.5 bg-white border border-blue-300 rounded-lg text-base font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-indigo-700 uppercase mb-1">${labelPct}</label>
+                            <input type="number" id="biz-pct" value="25" step="any" oninput="calculateBiz()" class="w-full px-3 py-2.5 bg-white border border-indigo-300 rounded-lg text-base font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Costo Compra Lote ($)</label>
+                            <input type="number" id="biz-lote-cost" value="400" step="any" oninput="calculateBiz()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Gastos Extra/Envío ($)</label>
+                            <input type="number" id="biz-lote-extra" value="75" step="any" oninput="calculateBiz()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-blue-700 uppercase mb-1">Cantidad Unidades</label>
+                            <input type="number" id="biz-lote-units" value="50" step="any" oninput="calculateBiz()" class="w-full px-3 py-2 bg-white border border-blue-300 rounded-lg text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-700 uppercase mb-1">Precio Venta Unit. ($)</label>
+                            <input type="number" id="biz-lote-price" value="14" step="any" oninput="calculateBiz()" class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-lg text-sm font-bold">
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function calculateBiz() {
+            const out = document.getElementById('sim-biz-output');
+
+            if (state.bizMode === 'sobre_costo') {
+                const cost = parseFloat(document.getElementById('biz-cost').value);
+                const pct = parseFloat(document.getElementById('biz-pct').value);
+                if (isNaN(cost) || isNaN(pct) || cost < 0 || pct < 0) {
+                    out.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-sm">Ingresa valores válidos mayores o iguales a cero.</div>`;
+                    return;
+                }
+                const profit = cost * (pct / 100);
+                const price = cost + profit;
+                const realMargin = price > 0 ? (profit / price) * 100 : 0;
+
+                out.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold uppercase text-blue-600">Paso 1: Ganancia ($)</span>
+                            <p class="mt-1 text-slate-600">${fmtMoney(cost)} × ${fmt(pct)}% = <strong class="text-slate-900">${fmtMoney(profit)}</strong></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold uppercase text-blue-600">Paso 2: Precio de Venta</span>
+                            <p class="mt-1 text-slate-600">${fmtMoney(cost)} + ${fmtMoney(profit)} = <strong class="text-slate-900">${fmtMoney(price)}</strong></p>
+                        </div>
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+                            <span class="text-xs font-bold uppercase text-emerald-700">Resultado Comercial</span>
+                            <div class="text-2xl font-extrabold text-emerald-700 mt-1">${fmtMoney(price)}</div>
+                            <p class="text-xs text-emerald-800 mt-1">Ganancia neta: <strong>${fmtMoney(profit)}</strong> (Margen sobre venta: ${fmt(realMargin)}%)</p>
+                        </div>
+                    </div>
+                `;
+            } else if (state.bizMode === 'sobre_venta') {
+                const cost = parseFloat(document.getElementById('biz-cost').value);
+                const pct = parseFloat(document.getElementById('biz-pct').value);
+                if (isNaN(cost) || isNaN(pct) || cost <= 0 || pct < 0 || pct >= 100) {
+                    out.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-sm">El costo debe ser mayor a 0 y el margen sobre venta debe estar entre 0% y 99.9%.</div>`;
+                    return;
+                }
+                const factor = 1 - (pct / 100);
+                const price = cost / factor;
+                const profit = price - cost;
+                const markupEquiv = (profit / cost) * 100;
+
+                out.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold uppercase text-blue-600">Paso 1: Factor de Costo</span>
+                            <p class="mt-1 text-slate-600">1 - (${fmt(pct)} ÷ 100) = <strong>${fmt(factor)}</strong><br><span class="text-xs text-slate-500">El costo es el ${fmt(100 - pct)}% del precio.</span></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold uppercase text-blue-600">Paso 2: Dividir Costo</span>
+                            <p class="mt-1 text-slate-600">${fmtMoney(cost)} ÷ ${fmt(factor)} = <strong class="text-slate-900">${fmtMoney(price)}</strong></p>
+                        </div>
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+                            <span class="text-xs font-bold uppercase text-emerald-700">Precio de Venta Ideal</span>
+                            <div class="text-2xl font-extrabold text-emerald-700 mt-1">${fmtMoney(price)}</div>
+                            <p class="text-xs text-emerald-800 mt-1">Ganancia: <strong>${fmtMoney(profit)}</strong> (Equivale a ${fmt(markupEquiv)}% sobre el costo)</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const cLote = parseFloat(document.getElementById('biz-lote-cost').value) || 0;
+                const cExtra = parseFloat(document.getElementById('biz-lote-extra').value) || 0;
+                const units = parseFloat(document.getElementById('biz-lote-units').value);
+                const price = parseFloat(document.getElementById('biz-lote-price').value);
+
+                if (isNaN(units) || units <= 0 || isNaN(price) || price < 0) {
+                    out.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-sm">La cantidad de unidades debe ser mayor a cero.</div>`;
+                    return;
+                }
+
+                const totalCost = cLote + cExtra;
+                const unitCost = totalCost / units;
+                const totalRev = units * price;
+                const netProfit = totalRev - totalCost;
+                const unitProfit = price - unitCost;
+                const isProfit = netProfit >= 0;
+
+                out.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold uppercase text-blue-600">Paso 1: Costo Total y Unitario</span>
+                            <p class="mt-1 text-slate-600">Costo Total: ${fmtMoney(cLote)} + ${fmtMoney(cExtra)} = <strong>${fmtMoney(totalCost)}</strong><br>Costo Unitario: ${fmtMoney(totalCost)} ÷ ${fmt(units)} = <strong class="text-blue-700">${fmtMoney(unitCost)}</strong></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold uppercase text-blue-600">Paso 2: Ingresos por Ventas</span>
+                            <p class="mt-1 text-slate-600">${fmt(units)} uds × ${fmtMoney(price)} = <strong>${fmtMoney(totalRev)}</strong><br>Utilidad por unidad: <strong>${fmtMoney(unitProfit)}</strong></p>
+                        </div>
+                        <div class="p-4 ${isProfit ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} rounded-xl border">
+                            <span class="text-xs font-bold uppercase ${isProfit ? 'text-emerald-700' : 'text-rose-700'}">${isProfit ? 'Ganancia Neta Total' : 'Pérdida Neta Total'}</span>
+                            <div class="text-2xl font-extrabold ${isProfit ? 'text-emerald-700' : 'text-rose-700'} mt-1">${fmtMoney(netProfit)}</div>
+                            <p class="text-xs ${isProfit ? 'text-emerald-800' : 'text-rose-800'} mt-1">${isProfit ? '¡Negocio rentable!' : 'El precio no cubre el costo unitario.'}</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function randomizeBiz() {
+            if (state.bizMode === 'sobre_costo' || state.bizMode === 'sobre_venta') {
+                const costs = [24, 45, 60, 80, 120, 250];
+                const pcts = [15, 20, 25, 30, 40, 50];
+                document.getElementById('biz-cost').value = costs[Math.floor(Math.random() * costs.length)];
+                document.getElementById('biz-pct').value = pcts[Math.floor(Math.random() * pcts.length)];
+            } else {
+                const units = [20, 40, 50, 100][Math.floor(Math.random() * 4)];
+                const unitBase = [5, 8, 12, 15][Math.floor(Math.random() * 4)];
+                document.getElementById('biz-lote-cost').value = units * unitBase;
+                document.getElementById('biz-lote-extra').value = [30, 50, 80, 100][Math.floor(Math.random() * 4)];
+                document.getElementById('biz-lote-units').value = units;
+                document.getElementById('biz-lote-price').value = unitBase + [4, 6, 8, 10][Math.floor(Math.random() * 4)];
+            }
+            calculateBiz();
+        }
+
+        // =========================================================================
+        // 5. SISTEMA DE QUIZZES INTERACTIVOS POR SECCIÓN
+        // =========================================================================
+        const quizBank = {
+            simple: [
+                {
+                    q: "Si 4 bolígrafos cuestan $6, ¿cuánto costarán 10 bolígrafos del mismo tipo?",
+                    options: ["$12", "$15", "$18", "$24"],
+                    correct: 1,
+                    explanation: "Es una regla de 3 simple DIRECTA (más bolígrafos = más dinero). Multiplicamos en cruz: X = (10 × 6) ÷ 4 = 60 ÷ 4 = $15."
+                },
+                {
+                    q: "Si 6 jardineros podan un parque en 8 horas, ¿cuántas horas tardarán 12 jardineros trabajando al mismo ritmo?",
+                    options: ["16 horas", "6 horas", "4 horas", "2 horas"],
+                    correct: 2,
+                    explanation: "Es una regla de 3 simple INVERSA (más jardineros = menos horas). Multiplicamos en línea: X = (6 × 8) ÷ 12 = 48 ÷ 12 = 4 horas."
+                },
+                {
+                    q: "Un tren recorre 180 km en 2 horas. Manteniendo la misma velocidad, ¿cuántos kilómetros recorrerá en 5 horas?",
+                    options: ["360 km", "400 km", "450 km", "540 km"],
+                    correct: 2,
+                    explanation: "Relación DIRECTA: a más horas, más kilómetros. X = (5 × 180) ÷ 2 = 900 ÷ 2 = 450 km."
+                }
+            ],
+            compuesta: [
+                {
+                    q: "Si 3 hornos producen 120 panes en 2 horas, ¿cuántos panes producirán 5 hornos en 4 horas?",
+                    options: ["240 panes", "300 panes", "400 panes", "480 panes"],
+                    correct: 2,
+                    explanation: "Ambas relaciones son DIRECTAS con los panes: más hornos (+) y más horas (+). X = (5 × 4 × 120) ÷ (3 × 2) = 2400 ÷ 6 = 400 panes."
+                },
+                {
+                    q: "Si 4 bombas de agua vacían una piscina en 6 horas trabajando a potencia normal, ¿cuántas horas tardarán 8 bombas iguales?",
+                    options: ["3 horas", "12 horas", "4 horas", "2 horas"],
+                    correct: 0,
+                    explanation: "A mayor cantidad de bombas, menor tiempo (INVERSA). X = (4 × 6) ÷ 8 = 24 ÷ 8 = 3 horas."
+                },
+                {
+                    q: "5 costureras confeccionan 20 vestidos en 4 días. ¿Cuántos vestidos confeccionarán 10 costureras en 6 días?",
+                    options: ["40 vestidos", "50 vestidos", "60 vestidos", "80 vestidos"],
+                    correct: 2,
+                    explanation: "Más costureras (Directa) y más días (Directa): X = (10 × 6 × 20) ÷ (5 × 4) = 1200 ÷ 20 = 60 vestidos."
+                }
+            ],
+            porcentaje: [
+                {
+                    q: "Una chaqueta cuesta $80 y tiene un descuento del 20%. ¿Cuál es el precio final que debes pagar?",
+                    options: ["$60", "$64", "$72", "$16"],
+                    correct: 1,
+                    explanation: "El 20% de $80 es ($80 × 0.20) = $16 de ahorro. Al restarlo del precio original: $80 - $16 = $64."
+                },
+                {
+                    q: "De los 40 estudiantes de un salón, 10 aprobaron con nota máxima. ¿Qué porcentaje del salón obtuvo nota máxima?",
+                    options: ["10%", "20%", "25%", "40%"],
+                    correct: 2,
+                    explanation: "Dividimos la parte entre el total y multiplicamos por 100: (10 ÷ 40) × 100 = 0.25 × 100 = 25%."
+                },
+                {
+                    q: "Un servicio de internet cuesta $50 mensuales y sube un 12%. ¿Cuánto costará ahora?",
+                    options: ["$56", "$62", "$55", "$58"],
+                    correct: 0,
+                    explanation: "El 12% de $50 es $6. Sumando el aumento: $50 + $6 = $56."
+                }
+            ],
+            ganancia: [
+                {
+                    q: "Compras una gorra en $20 y quieres venderla ganando un 35% SOBRE EL COSTO. ¿Cuál debe ser su precio de venta?",
+                    options: ["$23.50", "$27.00", "$30.77", "$25.00"],
+                    correct: 1,
+                    explanation: "Ganancia sobre el costo: $20 × 0.35 = $7.00. Precio de venta = $20 + $7 = $27.00."
+                },
+                {
+                    q: "Un reloj te cuesta $70 y quieres lograr un margen de ganancia del 30% SOBRE EL PRECIO DE VENTA. ¿A qué precio debes venderlo?",
+                    options: ["$91.00", "$100.00", "$95.00", "$105.00"],
+                    correct: 1,
+                    explanation: "Para margen sobre venta: Precio = Costo ÷ (1 - 0.30) = $70 ÷ 0.70 = $100.00. (Así los $30 de ganancia son el 30% de $100)."
+                },
+                {
+                    q: "Compras un lote de 20 tazas por $100 en total y pagas $20 de envío. Si vendes cada taza a $9, ¿cuál es tu ganancia neta total?",
+                    options: ["$80", "$60", "$180", "$120"],
+                    correct: 1,
+                    explanation: "Costo total = $100 + $20 = $120 ($6 por taza). Ingresos = 20 × $9 = $180. Ganancia Neta = $180 - $120 = $60."
+                }
+            ]
+        };
+
+        function newQuiz(topic) {
+            const list = quizBank[topic];
+            const current = state.currentQuizData[topic];
+            let next = list[Math.floor(Math.random() * list.length)];
+            // Evitar repetir exactamente la misma pregunta si hay más de una
+            if (list.length > 1 && current && current.q === next.q) {
+                next = list[(list.indexOf(next) + 1) % list.length];
+            }
+            state.currentQuizData[topic] = next;
+            renderQuiz(topic);
+        }
+
+        function renderQuiz(topic) {
+            const qData = state.currentQuizData[topic];
+            const container = document.getElementById(`quiz-${topic}-container`);
+
+            const optionsHtml = qData.options.map((opt, idx) => `
+                <button onclick="checkQuiz('${topic}', ${idx})" id="qopt-${topic}-${idx}" class="w-full text-left px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-medium transition flex items-center justify-between cursor-pointer">
+                    <span><strong class="text-amber-300 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                    <span class="status-icon"></span>
+                </button>
+            `).join('');
+
+            container.innerHTML = `
+                <p class="text-base sm:text-lg font-semibold text-white mb-4">${qData.q}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    ${optionsHtml}
+                </div>
+                <div id="qfeed-${topic}" class="hidden p-4 rounded-xl text-sm leading-relaxed"></div>
+            `;
+        }
+
+        function checkQuiz(topic, selectedIdx) {
+            const qData = state.currentQuizData[topic];
+            const feed = document.getElementById(`qfeed-${topic}`);
+
+            // Bloquear botones y marcar colores
+            qData.options.forEach((_, idx) => {
+                const btn = document.getElementById(`qopt-${topic}-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-white/20', 'cursor-pointer');
+                const iconSpan = btn.querySelector('.status-icon');
+
+                if (idx === qData.correct) {
+                    btn.classList.remove('bg-white/10', 'border-white/15');
+                    btn.classList.add('bg-emerald-600/80', 'border-emerald-400', 'text-white');
+                    iconSpan.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-200"></i>';
+                } else if (idx === selectedIdx) {
+                    btn.classList.remove('bg-white/10', 'border-white/15');
+                    btn.classList.add('bg-rose-600/80', 'border-rose-400', 'text-white');
+                    iconSpan.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-200"></i>';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const isRight = selectedIdx === qData.correct;
+            feed.classList.remove('hidden');
+            if (isRight) {
+                feed.className = "p-4 rounded-xl text-sm leading-relaxed bg-emerald-950/80 border border-emerald-500/50 text-emerald-100 fade-in";
+                feed.innerHTML = `<div class="font-bold text-emerald-300 mb-1"><i class="fa-solid fa-check-double mr-1"></i> ¡Excelente! Respuesta correcta</div>${qData.explanation}`;
+                state.completedQuizzes[topic] = true;
+                updateGlobalScore();
+            } else {
+                feed.className = "p-4 rounded-xl text-sm leading-relaxed bg-rose-950/80 border border-rose-500/50 text-rose-100 fade-in";
+                feed.innerHTML = `<div class="font-bold text-rose-300 mb-1"><i class="fa-solid fa-circle-info mr-1"></i> ¡Casi! Revisa el razonamiento paso a paso:</div>${qData.explanation}`;
+            }
+        }
+
+        function updateGlobalScore() {
+            const count = Object.values(state.completedQuizzes).filter(Boolean).length;
+            document.getElementById('global-score').textContent = `${count} / 4 Quizzes`;
+        }
+
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            // Tema 1
+            renderSimpleTheoryAndExample();
+            calculateSimple();
+            newQuiz('simple');
+
+            // Tema 2
+            calculateCompuesta();
+            newQuiz('compuesta');
+
+            // Tema 3
+            renderPctTheoryAndExample();
+            calculatePct();
+            newQuiz('porcentaje');
+
+            // Tema 4
+            renderBizTheoryAndExample();
+            renderBizInputs();
+            calculateBiz();
+            newQuiz('ganancia');
+        });
+    </script>
+</body>
+</html>
