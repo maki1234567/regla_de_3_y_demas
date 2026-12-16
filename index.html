@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guía Interactiva: Regla de Tres, Porcentajes, Costo y Ganancia</title>
+    <title>Guía Interactiva: Regla de Tres y Porcentajes</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -55,7 +55,7 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Ocultar flechas en inputs numéricos para estética limpia */
+        /* Estilo limpio para inputs numéricos */
         input[type=number]::-webkit-inner-spin-button, 
         input[type=number]::-webkit-outer-spin-button { 
             opacity: 1;
@@ -73,18 +73,18 @@
                         <i class="fa-solid fa-graduation-cap text-amber-300"></i> Aula Interactiva Paso a Paso
                     </div>
                     <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-                        Matemáticas Prácticas y Comerciales
+                        Matemáticas Prácticas y Proporcionalidad
                     </h1>
                     <p class="mt-2 text-blue-100 text-sm sm:text-base max-w-2xl">
-                        Domina la <strong>Regla de Tres Simple y Compuesta</strong>, los <strong>Porcentajes</strong> y el cálculo exacto de <strong>Costos y Ganancias</strong> con simuladores paso a paso y ejercicios guiados.
+                        Domina la <strong>Regla de Tres Simple y Compuesta</strong> y los <strong>Porcentajes</strong> con simuladores paso a paso y ejercicios guiados.
                     </p>
                 </div>
-                <div class="hidden lg:flex items-center gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15">
-                    <div class="text-right">
+                <div class="flex items-center justify-between md:justify-end gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/15 self-start md:self-auto">
+                    <div class="text-left md:text-right">
                         <p class="text-xs text-blue-200 uppercase font-semibold">Progreso de Práctica</p>
-                        <p id="global-score" class="text-2xl font-bold text-amber-300">0 / 4 Quizzes</p>
+                        <p id="global-score" class="text-xl sm:text-2xl font-bold text-amber-300">0 / 3 Quizzes</p>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 flex items-center justify-center text-amber-300 text-xl">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-400/20 flex items-center justify-center text-amber-300 text-lg sm:text-xl">
                         <i class="fa-solid fa-trophy"></i>
                     </div>
                 </div>
@@ -92,25 +92,21 @@
         </div>
     </header>
 
-    <!-- Navegación por Pestañas (Temas) -->
+    <!-- Navegación por Pestañas (3 Temas Simétricos) -->
     <nav class="sticky top-0 z-30 bg-slate-100/95 backdrop-blur border-b border-slate-200 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3" role="tablist">
-                <button onclick="switchTopic('simple')" id="tab-simple" class="tab-active flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4" role="tablist">
+                <button onclick="switchTopic('simple')" id="tab-simple" class="tab-active flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer">
                     <i class="fa-solid fa-scale-balanced"></i>
                     <span>1. Regla de 3 Simple</span>
                 </button>
-                <button onclick="switchTopic('compuesta')" id="tab-compuesta" class="tab-inactive flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer border border-slate-200">
+                <button onclick="switchTopic('compuesta')" id="tab-compuesta" class="tab-inactive flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer border border-slate-200">
                     <i class="fa-solid fa-layer-group"></i>
                     <span>2. Regla de 3 Compuesta</span>
                 </button>
-                <button onclick="switchTopic('porcentaje')" id="tab-porcentaje" class="tab-inactive flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer border border-slate-200">
+                <button onclick="switchTopic('porcentaje')" id="tab-porcentaje" class="tab-inactive flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer border border-slate-200">
                     <i class="fa-solid fa-percent"></i>
                     <span>3. Porcentajes</span>
-                </button>
-                <button onclick="switchTopic('ganancia')" id="tab-ganancia" class="tab-inactive flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer border border-slate-200">
-                    <i class="fa-solid fa-coins"></i>
-                    <span>4. Costo y Ganancia</span>
                 </button>
             </div>
         </div>
@@ -132,10 +128,10 @@
                         <h2 class="text-2xl font-bold text-slate-900">Regla de Tres Simple</h2>
                     </div>
                     <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start">
-                        <button onclick="setSimpleMode('directa')" id="btn-simple-directa" class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow transition">
+                        <button onclick="setSimpleMode('directa')" id="btn-simple-directa" class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow transition cursor-pointer">
                             Directa (A ↑ B ↑)
                         </button>
-                        <button onclick="setSimpleMode('inversa')" id="btn-simple-inversa" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                        <button onclick="setSimpleMode('inversa')" id="btn-simple-inversa" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
                             Inversa (A ↑ B ↓)
                         </button>
                     </div>
@@ -452,16 +448,16 @@
                         <h2 class="text-2xl font-bold text-slate-900">Porcentajes y Variaciones Porcentuales</h2>
                     </div>
                     <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-xl">
-                        <button onclick="setPctMode('basico')" id="btn-pct-basico" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition">
+                        <button onclick="setPctMode('basico')" id="btn-pct-basico" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition cursor-pointer">
                             % de un número
                         </button>
-                        <button onclick="setPctMode('aumento')" id="btn-pct-aumento" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                        <button onclick="setPctMode('aumento')" id="btn-pct-aumento" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
                             Aumento (+%)
                         </button>
-                        <button onclick="setPctMode('descuento')" id="btn-pct-descuento" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                        <button onclick="setPctMode('descuento')" id="btn-pct-descuento" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
                             Descuento (-%)
                         </button>
-                        <button onclick="setPctMode('proporcion')" id="btn-pct-proporcion" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                        <button onclick="setPctMode('proporcion')" id="btn-pct-proporcion" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
                             ¿Qué % es X de Y?
                         </button>
                     </div>
@@ -522,85 +518,12 @@
 
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- SECCIÓN 4: COSTO, PRECIO DE VENTA Y GANANCIA                          -->
-        <!-- ===================================================================== -->
-        <section id="sec-ganancia" class="topic-section hidden fade-in space-y-8">
-            
-            <!-- Selector de Enfoque Comercial -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tema 4</span>
-                        <h2 class="text-2xl font-bold text-slate-900">Costo, Precio de Venta y Ganancia</h2>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-xl">
-                        <button onclick="setBizMode('sobre_costo')" id="btn-biz-costo" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition">
-                            Margen sobre Costo (Markup)
-                        </button>
-                        <button onclick="setBizMode('sobre_venta')" id="btn-biz-venta" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-                            Margen sobre Venta (Margin)
-                        </button>
-                        <button onclick="setBizMode('unitario_neta')" id="btn-biz-unitario" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-                            Costo Unitario y Ganancia Neta
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Explicación Conceptual Dinámica -->
-                <div id="biz-concept-content" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
-            </div>
-
-            <!-- Ejemplo Resuelto Paso a Paso -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-                <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm uppercase tracking-wide mb-2">
-                    <i class="fa-solid fa-book-open"></i> Caso Práctico Resuelto Paso a Paso
-                </div>
-                <div id="biz-example-content"></div>
-            </div>
-
-            <!-- Simulador Comercial Interactivo -->
-            <div class="bg-white rounded-2xl shadow-md border-2 border-blue-100 p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                    <div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">
-                            <i class="fa-solid fa-cash-register"></i> Simulador Financiero Comercial
-                        </span>
-                        <h3 id="sim-biz-title" class="text-xl font-bold text-slate-900 mt-1">Calcula Precio de Venta, Margen y Ganancia</h3>
-                    </div>
-                    <button onclick="randomizeBiz()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-sm rounded-xl border border-indigo-200 transition cursor-pointer">
-                        <i class="fa-solid fa-dice"></i> Generar nuevo caso comercial
-                    </button>
-                </div>
-
-                <!-- Inputs dinámicos según modo comercial -->
-                <div id="sim-biz-inputs" class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6"></div>
-
-                <!-- Salida Dinámica Paso a Paso -->
-                <div id="sim-biz-output" class="space-y-4"></div>
-            </div>
-
-            <!-- Mini-Quiz Práctico -->
-            <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl shadow-lg p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
-                        <i class="fa-solid fa-pen-to-square"></i> Práctica Guiada - Tema 4
-                    </span>
-                    <button onclick="newQuiz('ganancia')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition cursor-pointer">
-                        <i class="fa-solid fa-rotate"></i> Cambiar pregunta
-                    </button>
-                </div>
-                <div id="quiz-ganancia-container"></div>
-            </div>
-
-        </section>
-
     </main>
 
     <!-- Pie de página -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-6">
         <div class="max-w-6xl mx-auto px-4 text-center text-slate-500 text-xs sm:text-sm">
-            Herramienta Educativa Interactiva de Matemáticas Comerciales y Proporcionalidad &bull; Diseñada para el aprendizaje paso a paso.
+            Herramienta Educativa Interactiva de Proporcionalidad y Porcentajes &bull; Diseñada para el aprendizaje paso a paso.
         </div>
     </footer>
 
@@ -613,12 +536,10 @@
             activeTab: 'simple',
             simpleMode: 'directa',
             pctMode: 'basico',
-            bizMode: 'sobre_costo',
             completedQuizzes: {
                 simple: false,
                 compuesta: false,
-                porcentaje: false,
-                ganancia: false
+                porcentaje: false
             },
             currentQuizData: {}
         };
@@ -629,15 +550,10 @@
             return Number.isInteger(num) ? num.toLocaleString('es-ES') : Number(num.toFixed(2)).toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
         }
 
-        function fmtMoney(num) {
-            if (isNaN(num) || !isFinite(num)) return "$0.00";
-            return "$" + Number(num.toFixed(2)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
         // Navegación entre pestañas principales
         function switchTopic(topic) {
             state.activeTab = topic;
-            const topics = ['simple', 'compuesta', 'porcentaje', 'ganancia'];
+            const topics = ['simple', 'compuesta', 'porcentaje'];
             
             topics.forEach(t => {
                 const sec = document.getElementById(`sec-${t}`);
@@ -864,8 +780,7 @@
                 return;
             }
 
-            // Asignación de signos según método práctico
-            // C1 siempre lleva (+)
+            // Asignación de signos según método práctico: C1 siempre lleva (+)
             let numeradores = [c1];
             let denominadores = [];
             let signA1, signA2, signB1, signB2;
@@ -1152,263 +1067,7 @@
         }
 
         // =========================================================================
-        // 4. LÓGICA DE COSTO, PRECIO DE VENTA Y GANANCIA
-        // =========================================================================
-        function setBizMode(mode) {
-            state.bizMode = mode;
-            const map = {
-                'sobre_costo': 'btn-biz-costo',
-                'sobre_venta': 'btn-biz-venta',
-                'unitario_neta': 'btn-biz-unitario'
-            };
-            Object.keys(map).forEach(k => {
-                const btn = document.getElementById(map[k]);
-                if (k === mode) {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow transition cursor-pointer";
-                } else {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
-                }
-            });
-            renderBizTheoryAndExample();
-            renderBizInputs();
-            calculateBiz();
-        }
-
-        function renderBizTheoryAndExample() {
-            const conceptEl = document.getElementById('biz-concept-content');
-            const exampleEl = document.getElementById('biz-example-content');
-
-            if (state.bizMode === 'sobre_costo') {
-                conceptEl.innerHTML = `
-                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
-                        <p><strong>¿Qué es el Margen sobre el Costo (Markup)?</strong> Es el porcentaje de utilidad que se agrega directamente encima de lo que te costó comprar o fabricar un producto.</p>
-                        <p><strong>¿Cuándo se usa?</strong> Muy común en comercios minoristas y tiendas que aplican un porcentaje fijo de ganancia sobre sus facturas de compra (ej: "le gano un 30% sobre lo que me cuesta").</p>
-                    </div>
-                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center space-y-2">
-                        <div class="text-xs font-bold uppercase text-slate-500">Fórmulas (Sobre Costo)</div>
-                        <div class="text-xs sm:text-sm font-bold text-slate-800 bg-white px-3 py-2 rounded-lg w-full">
-                            Ganancia = Costo × (% ÷ 100)<br>
-                            Precio Venta = Costo + Ganancia
-                        </div>
-                    </div>
-                `;
-                exampleEl.innerHTML = `
-                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
-                        <strong>Problema:</strong> Compras un par de zapatillas al por mayor en <strong>$50</strong> (Costo) y deseas obtener una ganancia del <strong>40% sobre el costo</strong>. ¿A qué precio debes venderlas?
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Calcular la Ganancia ($):</strong><br>$50 × 0.40 = <strong>$20.00</strong> de utilidad</div>
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Sumar al Costo:</strong><br>$50 + $20 = <strong>$70.00</strong> Precio de Venta</div>
-                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Dato clave:</strong><br>Aunque ganaste 40% sobre el costo, esos $20 representan el <strong>28.57%</strong> del precio final ($70).</div>
-                    </div>
-                `;
-            } else if (state.bizMode === 'sobre_venta') {
-                conceptEl.innerHTML = `
-                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
-                        <p><strong>¿Qué es el Margen sobre el Precio de Venta (Gross Margin)?</strong> Es el porcentaje del <strong>precio final al público</strong> que queda como ganancia libre después de cubrir el costo. ¡Es el estándar en contabilidad y finanzas empresariales!</p>
-                        <p><strong>¡Cuidado con el error más común!</strong> Si un producto cuesta $60 y quieres un <strong>40% de margen sobre la venta</strong>, NO es $60 + 40% ($84). Debes dividir el costo entre <strong>(1 - 0.40) = 0.60</strong>, lo que da <strong>$100</strong> (así, $40 de ganancia es exactamente el 40% de $100).</p>
-                    </div>
-                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center">
-                        <div class="text-xs font-bold uppercase text-slate-500 mb-2">Fórmula Margen Real</div>
-                        <div class="text-sm font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-xs">
-                            Precio Venta = <div class="fraction"><span class="top text-blue-600">Costo</span><span class="bottom text-indigo-600">1 - (% Margen ÷ 100)</span></div>
-                        </div>
-                    </div>
-                `;
-                exampleEl.innerHTML = `
-                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
-                        <strong>Problema:</strong> Fabricar un bolso cuesta <strong>$42</strong>. La empresa exige que la ganancia represente el <strong>30% del precio de venta final</strong>. ¿Cuál debe ser el precio de venta?
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Proporción del Costo:</strong><br>Si ganancia es 30%, el costo es el 70% (<strong>0.70</strong>) del precio.</div>
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Dividir Costo entre 0.70:</strong><br>$42 ÷ 0.70 = <strong>$60.00</strong> Precio de Venta</div>
-                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Comprobación:</strong><br>Ganancia = $60 - $42 = <strong>$18</strong>. Y $18 es exactamente el <strong>30%</strong> de $60.</div>
-                    </div>
-                `;
-            } else {
-                conceptEl.innerHTML = `
-                    <div class="lg:col-span-2 space-y-3 text-slate-600 text-sm sm:text-base">
-                        <p><strong>Costo Unitario y Ganancia Neta:</strong> Para saber si un lote o negocio es realmente rentable, debes dividir todos tus costos (compra + envío + empaque + gastos) entre la cantidad de unidades producidas o compradas.</p>
-                        <p><strong>Ganancia Neta Total:</strong> Es el dinero real que te queda en el bolsillo tras multiplicar las unidades vendidas por su precio y restar los costos totales y gastos operativos.</p>
-                    </div>
-                    <div class="math-box p-4 rounded-xl flex flex-col justify-center items-center text-center space-y-2">
-                        <div class="text-xs font-bold uppercase text-slate-500">Fórmulas de Lote</div>
-                        <div class="text-xs sm:text-sm font-bold text-slate-800 bg-white px-3 py-2 rounded-lg w-full">
-                            Costo Unitario = Costo Total ÷ Unidades<br>
-                            Ganancia Neta = Ingresos - Costo Total
-                        </div>
-                    </div>
-                `;
-                exampleEl.innerHTML = `
-                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-4 text-slate-800 text-sm sm:text-base">
-                        <strong>Problema:</strong> Compras una caja con <strong>50 termos</strong> por <strong>$400</strong>, pagas <strong>$50</strong> de envío y <strong>$25</strong> en etiquetas (Costo Total = $475). Si vendes cada termo a <strong>$14</strong>, ¿cuál es tu costo unitario y tu ganancia neta?
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Costo Unitario Real:</strong><br>$475 ÷ 50 termos = <strong>$9.50</strong> por termo</div>
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Ingresos Totales:</strong><br>50 termos × $14 = <strong>$700.00</strong> en ventas</div>
-                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200"><strong>3. Ganancia Neta:</strong><br>$700 - $475 = <strong class="text-emerald-700">$225.00</strong> ($4.50 por unidad)</div>
-                    </div>
-                `;
-            }
-        }
-
-        function renderBizInputs() {
-            const container = document.getElementById('sim-biz-inputs');
-            if (state.bizMode === 'sobre_costo' || state.bizMode === 'sobre_venta') {
-                const labelPct = state.bizMode === 'sobre_costo' ? '% Ganancia sobre Costo' : '% Margen sobre Venta (máx 99%)';
-                container.innerHTML = `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-blue-700 uppercase mb-1">Costo del Producto ($)</label>
-                            <input type="number" id="biz-cost" value="60" step="any" oninput="calculateBiz()" class="w-full px-3 py-2.5 bg-white border border-blue-300 rounded-lg text-base font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-indigo-700 uppercase mb-1">${labelPct}</label>
-                            <input type="number" id="biz-pct" value="25" step="any" oninput="calculateBiz()" class="w-full px-3 py-2.5 bg-white border border-indigo-300 rounded-lg text-base font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                        </div>
-                    </div>
-                `;
-            } else {
-                container.innerHTML = `
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Costo Compra Lote ($)</label>
-                            <input type="number" id="biz-lote-cost" value="400" step="any" oninput="calculateBiz()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Gastos Extra/Envío ($)</label>
-                            <input type="number" id="biz-lote-extra" value="75" step="any" oninput="calculateBiz()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-blue-700 uppercase mb-1">Cantidad Unidades</label>
-                            <input type="number" id="biz-lote-units" value="50" step="any" oninput="calculateBiz()" class="w-full px-3 py-2 bg-white border border-blue-300 rounded-lg text-sm font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-emerald-700 uppercase mb-1">Precio Venta Unit. ($)</label>
-                            <input type="number" id="biz-lote-price" value="14" step="any" oninput="calculateBiz()" class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-lg text-sm font-bold">
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        function calculateBiz() {
-            const out = document.getElementById('sim-biz-output');
-
-            if (state.bizMode === 'sobre_costo') {
-                const cost = parseFloat(document.getElementById('biz-cost').value);
-                const pct = parseFloat(document.getElementById('biz-pct').value);
-                if (isNaN(cost) || isNaN(pct) || cost < 0 || pct < 0) {
-                    out.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-sm">Ingresa valores válidos mayores o iguales a cero.</div>`;
-                    return;
-                }
-                const profit = cost * (pct / 100);
-                const price = cost + profit;
-                const realMargin = price > 0 ? (profit / price) * 100 : 0;
-
-                out.innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold uppercase text-blue-600">Paso 1: Ganancia ($)</span>
-                            <p class="mt-1 text-slate-600">${fmtMoney(cost)} × ${fmt(pct)}% = <strong class="text-slate-900">${fmtMoney(profit)}</strong></p>
-                        </div>
-                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold uppercase text-blue-600">Paso 2: Precio de Venta</span>
-                            <p class="mt-1 text-slate-600">${fmtMoney(cost)} + ${fmtMoney(profit)} = <strong class="text-slate-900">${fmtMoney(price)}</strong></p>
-                        </div>
-                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
-                            <span class="text-xs font-bold uppercase text-emerald-700">Resultado Comercial</span>
-                            <div class="text-2xl font-extrabold text-emerald-700 mt-1">${fmtMoney(price)}</div>
-                            <p class="text-xs text-emerald-800 mt-1">Ganancia neta: <strong>${fmtMoney(profit)}</strong> (Margen sobre venta: ${fmt(realMargin)}%)</p>
-                        </div>
-                    </div>
-                `;
-            } else if (state.bizMode === 'sobre_venta') {
-                const cost = parseFloat(document.getElementById('biz-cost').value);
-                const pct = parseFloat(document.getElementById('biz-pct').value);
-                if (isNaN(cost) || isNaN(pct) || cost <= 0 || pct < 0 || pct >= 100) {
-                    out.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-sm">El costo debe ser mayor a 0 y el margen sobre venta debe estar entre 0% y 99.9%.</div>`;
-                    return;
-                }
-                const factor = 1 - (pct / 100);
-                const price = cost / factor;
-                const profit = price - cost;
-                const markupEquiv = (profit / cost) * 100;
-
-                out.innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold uppercase text-blue-600">Paso 1: Factor de Costo</span>
-                            <p class="mt-1 text-slate-600">1 - (${fmt(pct)} ÷ 100) = <strong>${fmt(factor)}</strong><br><span class="text-xs text-slate-500">El costo es el ${fmt(100 - pct)}% del precio.</span></p>
-                        </div>
-                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold uppercase text-blue-600">Paso 2: Dividir Costo</span>
-                            <p class="mt-1 text-slate-600">${fmtMoney(cost)} ÷ ${fmt(factor)} = <strong class="text-slate-900">${fmtMoney(price)}</strong></p>
-                        </div>
-                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
-                            <span class="text-xs font-bold uppercase text-emerald-700">Precio de Venta Ideal</span>
-                            <div class="text-2xl font-extrabold text-emerald-700 mt-1">${fmtMoney(price)}</div>
-                            <p class="text-xs text-emerald-800 mt-1">Ganancia: <strong>${fmtMoney(profit)}</strong> (Equivale a ${fmt(markupEquiv)}% sobre el costo)</p>
-                        </div>
-                    </div>
-                `;
-            } else {
-                const cLote = parseFloat(document.getElementById('biz-lote-cost').value) || 0;
-                const cExtra = parseFloat(document.getElementById('biz-lote-extra').value) || 0;
-                const units = parseFloat(document.getElementById('biz-lote-units').value);
-                const price = parseFloat(document.getElementById('biz-lote-price').value);
-
-                if (isNaN(units) || units <= 0 || isNaN(price) || price < 0) {
-                    out.innerHTML = `<div class="p-4 bg-rose-50 text-rose-700 rounded-xl border border-rose-200 text-sm">La cantidad de unidades debe ser mayor a cero.</div>`;
-                    return;
-                }
-
-                const totalCost = cLote + cExtra;
-                const unitCost = totalCost / units;
-                const totalRev = units * price;
-                const netProfit = totalRev - totalCost;
-                const unitProfit = price - unitCost;
-                const isProfit = netProfit >= 0;
-
-                out.innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold uppercase text-blue-600">Paso 1: Costo Total y Unitario</span>
-                            <p class="mt-1 text-slate-600">Costo Total: ${fmtMoney(cLote)} + ${fmtMoney(cExtra)} = <strong>${fmtMoney(totalCost)}</strong><br>Costo Unitario: ${fmtMoney(totalCost)} ÷ ${fmt(units)} = <strong class="text-blue-700">${fmtMoney(unitCost)}</strong></p>
-                        </div>
-                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                            <span class="text-xs font-bold uppercase text-blue-600">Paso 2: Ingresos por Ventas</span>
-                            <p class="mt-1 text-slate-600">${fmt(units)} uds × ${fmtMoney(price)} = <strong>${fmtMoney(totalRev)}</strong><br>Utilidad por unidad: <strong>${fmtMoney(unitProfit)}</strong></p>
-                        </div>
-                        <div class="p-4 ${isProfit ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} rounded-xl border">
-                            <span class="text-xs font-bold uppercase ${isProfit ? 'text-emerald-700' : 'text-rose-700'}">${isProfit ? 'Ganancia Neta Total' : 'Pérdida Neta Total'}</span>
-                            <div class="text-2xl font-extrabold ${isProfit ? 'text-emerald-700' : 'text-rose-700'} mt-1">${fmtMoney(netProfit)}</div>
-                            <p class="text-xs ${isProfit ? 'text-emerald-800' : 'text-rose-800'} mt-1">${isProfit ? '¡Negocio rentable!' : 'El precio no cubre el costo unitario.'}</p>
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        function randomizeBiz() {
-            if (state.bizMode === 'sobre_costo' || state.bizMode === 'sobre_venta') {
-                const costs = [24, 45, 60, 80, 120, 250];
-                const pcts = [15, 20, 25, 30, 40, 50];
-                document.getElementById('biz-cost').value = costs[Math.floor(Math.random() * costs.length)];
-                document.getElementById('biz-pct').value = pcts[Math.floor(Math.random() * pcts.length)];
-            } else {
-                const units = [20, 40, 50, 100][Math.floor(Math.random() * 4)];
-                const unitBase = [5, 8, 12, 15][Math.floor(Math.random() * 4)];
-                document.getElementById('biz-lote-cost').value = units * unitBase;
-                document.getElementById('biz-lote-extra').value = [30, 50, 80, 100][Math.floor(Math.random() * 4)];
-                document.getElementById('biz-lote-units').value = units;
-                document.getElementById('biz-lote-price').value = unitBase + [4, 6, 8, 10][Math.floor(Math.random() * 4)];
-            }
-            calculateBiz();
-        }
-
-        // =========================================================================
-        // 5. SISTEMA DE QUIZZES INTERACTIVOS POR SECCIÓN
+        // 4. SISTEMA DE QUIZZES INTERACTIVOS POR SECCIÓN
         // =========================================================================
         const quizBank = {
             simple: [
@@ -1469,26 +1128,6 @@
                     options: ["$56", "$62", "$55", "$58"],
                     correct: 0,
                     explanation: "El 12% de $50 es $6. Sumando el aumento: $50 + $6 = $56."
-                }
-            ],
-            ganancia: [
-                {
-                    q: "Compras una gorra en $20 y quieres venderla ganando un 35% SOBRE EL COSTO. ¿Cuál debe ser su precio de venta?",
-                    options: ["$23.50", "$27.00", "$30.77", "$25.00"],
-                    correct: 1,
-                    explanation: "Ganancia sobre el costo: $20 × 0.35 = $7.00. Precio de venta = $20 + $7 = $27.00."
-                },
-                {
-                    q: "Un reloj te cuesta $70 y quieres lograr un margen de ganancia del 30% SOBRE EL PRECIO DE VENTA. ¿A qué precio debes venderlo?",
-                    options: ["$91.00", "$100.00", "$95.00", "$105.00"],
-                    correct: 1,
-                    explanation: "Para margen sobre venta: Precio = Costo ÷ (1 - 0.30) = $70 ÷ 0.70 = $100.00. (Así los $30 de ganancia son el 30% de $100)."
-                },
-                {
-                    q: "Compras un lote de 20 tazas por $100 en total y pagas $20 de envío. Si vendes cada taza a $9, ¿cuál es tu ganancia neta total?",
-                    options: ["$80", "$60", "$180", "$120"],
-                    correct: 1,
-                    explanation: "Costo total = $100 + $20 = $120 ($6 por taza). Ingresos = 20 × $9 = $180. Ganancia Neta = $180 - $120 = $60."
                 }
             ]
         };
@@ -1564,7 +1203,7 @@
 
         function updateGlobalScore() {
             const count = Object.values(state.completedQuizzes).filter(Boolean).length;
-            document.getElementById('global-score').textContent = `${count} / 4 Quizzes`;
+            document.getElementById('global-score').textContent = `${count} / 3 Quizzes`;
         }
 
         // Inicialización al cargar la página
@@ -1582,12 +1221,6 @@
             renderPctTheoryAndExample();
             calculatePct();
             newQuiz('porcentaje');
-
-            // Tema 4
-            renderBizTheoryAndExample();
-            renderBizInputs();
-            calculateBiz();
-            newQuiz('ganancia');
         });
     </script>
 </body>
